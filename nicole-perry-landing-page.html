@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nicole Perry — Trauma Recovery Coach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --sage: #7a9e8e;
+        --sage-lt: #eaf2ee;
+        --sage-dk: #3d6557;
+        --cream: #f7f3ed;
+        --warm: #c8a882;
+        --warm-lt: #f5ede0;
+        --warm-dk: #8c6840;
+        --ink: #2c2926;
+        --ink-mid: #5a524c;
+        --ink-lt: #9a8e85;
+        --white: #ffffff;
+        --radius: 12px;
+        --font-display: "DM Serif Display", Georgia, serif;
+        --font-body: "Inter", system-ui, sans-serif;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        color: var(--ink);
+        background: var(--white);
+        font-size: 16px;
+        line-height: 1.7;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* NAV */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(122, 158, 142, 0.15);
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .nav-logo {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        color: var(--sage-dk);
+        text-decoration: none;
+        letter-spacing: 0.01em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--ink-mid);
+        font-size: 0.875rem;
+        font-weight: 400;
+        letter-spacing: 0.03em;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--sage-dk);
+      }
+      .nav-cta {
+        background: var(--sage);
+        color: var(--white) !important;
+        padding: 0.5rem 1.25rem;
+        border-radius: 50px;
+        font-weight: 500 !important;
+        transition: background 0.2s !important;
+      }
+      .nav-cta:hover {
+        background: var(--sage-dk) !important;
+        color: var(--white) !important;
+      }
+
+      /* HERO */
+      #home {
+        min-height: 92vh;
+        background: var(--cream);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 4rem;
+        padding: 6rem 5rem;
+        position: relative;
+        overflow: hidden;
+      }
+      #home::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: rgba(122, 158, 142, 0.12);
+        pointer-events: none;
+      }
+      #home::after {
+        content: "";
+        position: absolute;
+        bottom: -60px;
+        left: 30%;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        background: rgba(200, 168, 130, 0.1);
+        pointer-events: none;
+      }
+      .hero-text {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-eyebrow {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--sage-dk);
+        background: var(--sage-lt);
+        padding: 0.35rem 1rem;
+        border-radius: 50px;
+        margin-bottom: 1.5rem;
+      }
+      .hero-text h1 {
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 4vw, 3.6rem);
+        line-height: 1.15;
+        color: var(--ink);
+        margin-bottom: 1.25rem;
+        font-weight: 400;
+      }
+      .hero-text h1 em {
+        font-style: italic;
+        color: var(--sage-dk);
+      }
+      .hero-text p {
+        font-size: 1.0625rem;
+        color: var(--ink-mid);
+        max-width: 440px;
+        margin-bottom: 2rem;
+        line-height: 1.8;
+      }
+      .btn-primary {
+        display: inline-block;
+        background: var(--sage);
+        color: var(--white);
+        text-decoration: none;
+        padding: 0.875rem 2rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.9375rem;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        letter-spacing: 0.01em;
+      }
+      .btn-primary:hover {
+        background: var(--sage-dk);
+        transform: translateY(-1px);
+      }
+      .btn-secondary {
+        display: inline-block;
+        color: var(--sage-dk);
+        text-decoration: none;
+        padding: 0.875rem 1.5rem;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        transition: color 0.2s;
+        margin-left: 0.5rem;
+      }
+      .btn-secondary:hover {
+        color: var(--ink);
+      }
+      .hero-visual {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
+      .hero-photo-wrap {
+        width: 380px;
+        height: 460px;
+        border-radius: 60% 40% 55% 45% / 50% 50% 50% 50%;
+        background: linear-gradient(
+          135deg,
+          var(--sage-lt) 0%,
+          rgba(122, 158, 142, 0.3) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-photo-placeholder {
+        font-family: var(--font-display);
+        font-size: 1rem;
+        color: var(--sage-dk);
+        text-align: center;
+        padding: 2rem;
+        line-height: 1.6;
+      }
+      .hero-badge {
+        position: absolute;
+        bottom: 24px;
+        left: -20px;
+        background: var(--white);
+        border-radius: var(--radius);
+        padding: 0.875rem 1.25rem;
+        box-shadow: 0 8px 32px rgba(44, 41, 38, 0.1);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.875rem;
+      }
+      .badge-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #6dbe8a;
+        flex-shrink: 0;
+        box-shadow: 0 0 0 3px rgba(109, 190, 138, 0.25);
+      }
+      .hero-badge strong {
+        font-weight: 500;
+        color: var(--ink);
+        display: block;
+        line-height: 1.2;
+      }
+      .hero-badge span {
+        color: var(--ink-lt);
+        font-size: 0.8rem;
+      }
+
+      /* SECTIONS shared */
+      section {
+        padding: 6rem 5rem;
+      }
+      .section-eyebrow {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--warm-dk);
+        margin-bottom: 0.75rem;
+        display: block;
+      }
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.8rem, 3vw, 2.6rem);
+        font-weight: 400;
+        line-height: 1.2;
+        color: var(--ink);
+        margin-bottom: 1.25rem;
+      }
+      .section-sub {
+        font-size: 1rem;
+        color: var(--ink-mid);
+        max-width: 520px;
+        line-height: 1.8;
+      }
+
+      /* ABOUT */
+      #about {
+        background: var(--white);
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 5rem;
+        align-items: center;
+      }
+      .about-image-wrap {
+        position: relative;
+      }
+      .about-photo {
+        width: 100%;
+        aspect-ratio: 3/4;
+        border-radius: 40px 40px 40px 8px;
+        background: var(--warm-lt);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .about-photo-placeholder {
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        color: var(--warm-dk);
+        text-align: center;
+        padding: 2rem;
+      }
+      .about-quote {
+        position: absolute;
+        top: 32px;
+        right: -28px;
+        background: var(--sage-dk);
+        color: var(--white);
+        border-radius: 16px 16px 16px 4px;
+        padding: 1.25rem 1.5rem;
+        max-width: 220px;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-style: italic;
+        line-height: 1.45;
+        z-index: 2;
+      }
+      .about-content {
+      }
+      .about-content .section-sub {
+        max-width: 100%;
+        margin-bottom: 1.5rem;
+      }
+      .about-credentials {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(122, 158, 142, 0.2);
+      }
+      .cred-item {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.9rem;
+        color: var(--ink-mid);
+      }
+      .cred-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--sage);
+        flex-shrink: 0;
+      }
+
+      /* SERVICES */
+      #services {
+        background: var(--cream);
+      }
+      .services-header {
+        margin-bottom: 3rem;
+      }
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .service-card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 2rem;
+        border: 1px solid rgba(122, 158, 142, 0.15);
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+      .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: var(--sage);
+        border-radius: 0;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .service-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 16px 48px rgba(44, 41, 38, 0.08);
+      }
+      .service-card:hover::before {
+        opacity: 1;
+      }
+      .service-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: var(--sage-lt);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.25rem;
+        font-size: 1.3rem;
+      }
+      .service-card h3 {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 400;
+        color: var(--ink);
+        margin-bottom: 0.625rem;
+      }
+      .service-card p {
+        font-size: 0.9rem;
+        color: var(--ink-mid);
+        line-height: 1.7;
+        margin-bottom: 1.25rem;
+      }
+      .service-tag {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--sage-dk);
+        background: var(--sage-lt);
+        padding: 0.3rem 0.875rem;
+        border-radius: 50px;
+        display: inline-block;
+      }
+
+      /* CTA BANNER */
+      #cta {
+        background: var(--sage-dk);
+        padding: 5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      #cta::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.04);
+        pointer-events: none;
+      }
+      .cta-text {
+        position: relative;
+        z-index: 1;
+      }
+      .cta-text h2 {
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+        font-weight: 400;
+        color: var(--white);
+        line-height: 1.25;
+        margin-bottom: 0.75rem;
+      }
+      .cta-text p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 0.95rem;
+        max-width: 460px;
+        line-height: 1.75;
+      }
+      .btn-light {
+        flex-shrink: 0;
+        background: var(--white);
+        color: var(--sage-dk);
+        text-decoration: none;
+        padding: 0.9375rem 2rem;
+        border-radius: 50px;
+        font-weight: 500;
+        font-size: 0.9375rem;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        white-space: nowrap;
+        position: relative;
+        z-index: 1;
+      }
+      .btn-light:hover {
+        background: var(--cream);
+        transform: translateY(-1px);
+      }
+
+      /* BOOKING */
+      #booking {
+        background: var(--white);
+        padding: 6rem 5rem;
+      }
+      .booking-header {
+        margin-bottom: 3rem;
+      }
+      .booking-layout {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      /* Calendar widget */
+      .calendar-card {
+        background: var(--cream);
+        border-radius: 24px;
+        padding: 1.75rem;
+        border: 1px solid rgba(122, 158, 142, 0.15);
+      }
+      .cal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+      .cal-month-label {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        color: var(--ink);
+        font-weight: 400;
+      }
+      .cal-nav {
+        display: flex;
+        gap: 0.5rem;
+      }
+      .cal-nav button {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(122, 158, 142, 0.3);
+        background: var(--white);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.875rem;
+        color: var(--sage-dk);
+        transition: background 0.15s;
+      }
+      .cal-nav button:hover {
+        background: var(--sage-lt);
+      }
+      .cal-days-header {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        margin-bottom: 0.5rem;
+        text-align: center;
+      }
+      .cal-days-header span {
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-lt);
+        padding: 0.25rem 0;
+      }
+      .cal-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+      }
+      .cal-day {
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-size: 0.875rem;
+        cursor: pointer;
+        color: var(--ink-mid);
+        transition:
+          background 0.15s,
+          color 0.15s;
+        border: 1.5px solid transparent;
+        user-select: none;
+      }
+      .cal-day:hover:not(.empty):not(.past) {
+        background: var(--sage-lt);
+        color: var(--sage-dk);
+      }
+      .cal-day.empty {
+        cursor: default;
+      }
+      .cal-day.past {
+        color: var(--ink-lt);
+        cursor: default;
+      }
+      .cal-day.today {
+        border-color: var(--sage);
+        color: var(--sage-dk);
+        font-weight: 500;
+      }
+      .cal-day.selected {
+        background: var(--sage);
+        color: var(--white);
+        font-weight: 500;
+        border-color: var(--sage);
+      }
+      .cal-day.available {
+        position: relative;
+      }
+      .cal-day.available::after {
+        content: "";
+        position: absolute;
+        bottom: 3px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--warm);
+      }
+      .cal-day.selected::after {
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .time-slots {
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(122, 158, 142, 0.2);
+      }
+      .time-slots-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-lt);
+        margin-bottom: 0.875rem;
+        display: block;
+      }
+      .slots-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.5rem;
+      }
+      .slot-btn {
+        padding: 0.5rem 0.25rem;
+        border: 1px solid rgba(122, 158, 142, 0.3);
+        background: var(--white);
+        border-radius: 8px;
+        font-size: 0.8rem;
+        color: var(--sage-dk);
+        cursor: pointer;
+        transition: all 0.15s;
+        font-family: var(--font-body);
+        text-align: center;
+      }
+      .slot-btn:hover {
+        background: var(--sage-lt);
+        border-color: var(--sage);
+      }
+      .slot-btn.selected {
+        background: var(--sage);
+        color: var(--white);
+        border-color: var(--sage);
+      }
+      .slot-btn:disabled {
+        opacity: 0.4;
+        cursor: default;
+        background: none;
+      }
+
+      /* Booking form */
+      .booking-form-wrap h3 {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 400;
+        color: var(--ink);
+        margin-bottom: 0.5rem;
+      }
+      .booking-form-wrap > p {
+        font-size: 0.9rem;
+        color: var(--ink-mid);
+        margin-bottom: 2rem;
+        line-height: 1.65;
+      }
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-group label {
+        display: block;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--ink-mid);
+        margin-bottom: 0.375rem;
+        letter-spacing: 0.01em;
+      }
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid rgba(44, 41, 38, 0.18);
+        border-radius: 10px;
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        color: var(--ink);
+        background: var(--white);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+        outline: none;
+        -webkit-appearance: none;
+      }
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: var(--sage);
+        box-shadow: 0 0 0 3px rgba(122, 158, 142, 0.15);
+      }
+      .form-group textarea {
+        resize: vertical;
+        min-height: 100px;
+        line-height: 1.6;
+      }
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .email-reminder-note {
+        background: var(--sage-lt);
+        border-radius: 10px;
+        padding: 0.875rem 1.1rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+        font-size: 0.8125rem;
+        color: var(--sage-dk);
+        margin-bottom: 1.5rem;
+        line-height: 1.55;
+      }
+      .email-reminder-note .remind-icon {
+        font-size: 1rem;
+        margin-top: 0.05rem;
+        flex-shrink: 0;
+      }
+      .booking-selected-summary {
+        background: var(--warm-lt);
+        border-radius: 10px;
+        padding: 0.875rem 1.1rem;
+        font-size: 0.875rem;
+        color: var(--warm-dk);
+        margin-bottom: 1.5rem;
+        display: none;
+      }
+      .booking-selected-summary.visible {
+        display: block;
+      }
+      .booking-selected-summary strong {
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .btn-book {
+        width: 100%;
+        padding: 0.9375rem;
+        background: var(--sage);
+        color: var(--white);
+        border: none;
+        border-radius: 50px;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        letter-spacing: 0.01em;
+      }
+      .btn-book:hover {
+        background: var(--sage-dk);
+        transform: translateY(-1px);
+      }
+      .success-msg {
+        display: none;
+        text-align: center;
+        padding: 2rem;
+        background: var(--sage-lt);
+        border-radius: 16px;
+        color: var(--sage-dk);
+      }
+      .success-msg h4 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        margin-bottom: 0.5rem;
+        font-weight: 400;
+      }
+      .success-msg p {
+        font-size: 0.9rem;
+      }
+      .success-msg .checkmark {
+        font-size: 2.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--ink);
+        color: rgba(255, 255, 255, 0.6);
+        padding: 4rem 5rem 3rem;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr;
+        gap: 4rem;
+        margin-bottom: 3rem;
+        padding-bottom: 3rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .footer-brand .logo-text {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        color: var(--white);
+        display: block;
+        margin-bottom: 0.75rem;
+      }
+      .footer-brand p {
+        font-size: 0.875rem;
+        line-height: 1.75;
+        max-width: 300px;
+      }
+      .footer-col h4 {
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 1.25rem;
+      }
+      .footer-col ul {
+        list-style: none;
+      }
+      .footer-col li {
+        margin-bottom: 0.625rem;
+      }
+      .footer-col a {
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.8rem;
+      }
+      .footer-disclaimer {
+        font-size: 0.75rem;
+        color: rgba(255, 255, 255, 0.3);
+        max-width: 500px;
+        line-height: 1.6;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 900px) {
+        nav {
+          padding: 0 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        #home {
+          grid-template-columns: 1fr;
+          padding: 4rem 2rem;
+          text-align: center;
+          min-height: auto;
+        }
+        .hero-visual {
+          order: -1;
+        }
+        .hero-photo-wrap {
+          width: 280px;
+          height: 340px;
+          margin: 0 auto;
+        }
+        .hero-text p {
+          margin: 0 auto 2rem;
+        }
+        #about {
+          grid-template-columns: 1fr;
+          padding: 4rem 2rem;
+          gap: 3rem;
+        }
+        .about-quote {
+          right: 0;
+          top: auto;
+          bottom: 16px;
+        }
+        section {
+          padding: 4rem 2rem;
+        }
+        #services {
+          padding: 4rem 2rem;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+        #cta {
+          flex-direction: column;
+          text-align: center;
+          padding: 4rem 2rem;
+        }
+        .cta-text p {
+          margin: 0 auto;
+        }
+        #booking {
+          padding: 4rem 2rem;
+        }
+        .booking-layout {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+        footer {
+          padding: 3rem 2rem 2rem;
+        }
+        .footer-top {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 1rem;
+          text-align: center;
+        }
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <a class="nav-logo" href="#home">Nicole Perry</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking" class="nav-cta">Book a session</a></li>
+      </ul>
+    </nav>
+
+    <!-- HOME / HERO -->
+    <section id="home">
+      <div class="hero-text">
+        <span class="hero-eyebrow">Trauma Recovery Coaching</span>
+        <h1>You don't have to carry <em>this weight</em> alone</h1>
+        <p>
+          I help survivors move from surviving to thriving — with compassionate,
+          evidence-informed coaching designed for your pace and your story.
+        </p>
+        <a href="#booking" class="btn-primary">Book a free consultation</a>
+        <a href="#about" class="btn-secondary">Learn more →</a>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo-wrap">
+          <div class="hero-photo-placeholder">
+            📷 Nicole's photo<br />goes here
+          </div>
+        </div>
+        <div class="hero-badge">
+          <div class="badge-dot"></div>
+          <div>
+            <strong>Accepting new clients</strong>
+            <span>Free 20-min intro call</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-image-wrap">
+        <div class="about-photo">
+          <div class="about-photo-placeholder">📷 Nicole's portrait here</div>
+        </div>
+        <div class="about-quote">"Healing isn't linear — and that's okay."</div>
+      </div>
+      <div class="about-content">
+        <span class="section-eyebrow">About Nicole</span>
+        <h2 class="section-title">A coach who truly understands the journey</h2>
+        <p class="section-sub" style="margin-bottom: 1rem">
+          Hi, I'm Nicole Perry — a certified Trauma Recovery Coach with a
+          passion for holding space for those navigating the aftermath of
+          difficult experiences.
+        </p>
+        <p class="section-sub" style="margin-bottom: 1rem">
+          My approach is rooted in compassion, not clinical coldness. Together
+          we work at your pace, building the tools and confidence you need to
+          reclaim your life — on your terms.
+        </p>
+        <p class="section-sub">
+          I've walked my own healing path, and I know how isolating and
+          overwhelming it can feel. That's exactly why this work matters so
+          deeply to me.
+        </p>
+        <div class="about-credentials">
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            Certified Trauma Recovery Coach (CTRC)
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            Trauma-informed practice · Somatic awareness
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            6+ years supporting survivors
+          </div>
+          <div class="cred-item">
+            <div class="cred-dot"></div>
+            ICF-affiliated professional development
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="services-header">
+        <span class="section-eyebrow">What I offer</span>
+        <h2 class="section-title">Services tailored to your healing</h2>
+        <p class="section-sub">
+          Each offering is designed around one principle: you lead, I support.
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🌱</div>
+          <h3>One-on-One Coaching</h3>
+          <p>
+            Private 60-minute sessions focused on your specific experiences,
+            goals, and healing milestones — held in a safe, confidential space.
+          </p>
+          <span class="service-tag">60 min · Online or in-person</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🤝</div>
+          <h3>Group Recovery Circles</h3>
+          <p>
+            Small, facilitated groups where survivors share, connect, and grow
+            together. Community is a powerful part of healing.
+          </p>
+          <span class="service-tag">Weekly · 6-person max</span>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✨</div>
+          <h3>Intensive Reset Program</h3>
+          <p>
+            A structured 8-week program combining sessions, reflective
+            exercises, and resources to create lasting change and forward
+            momentum.
+          </p>
+          <span class="service-tag">8 weeks · Ongoing support</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <div id="cta">
+      <div class="cta-text">
+        <h2>Ready to take the first step?</h2>
+        <p>
+          A free 20-minute conversation is all it takes to find out if we're a
+          good fit. No pressure, no commitment — just a caring conversation.
+        </p>
+      </div>
+      <a href="#booking" class="btn-light">Book your free call</a>
+    </div>
+
+    <!-- BOOKING -->
+    <section id="booking">
+      <div class="booking-header">
+        <span class="section-eyebrow">Schedule a session</span>
+        <h2 class="section-title">Book with Nicole</h2>
+        <p class="section-sub">
+          Choose a date and time that works for you. You'll receive an email
+          confirmation and a reminder 24 hours before your session.
+        </p>
+      </div>
+
+      <div class="booking-layout">
+        <!-- Calendar -->
+        <div>
+          <div class="calendar-card">
+            <div class="cal-header">
+              <span class="cal-month-label" id="calMonthLabel"></span>
+              <div class="cal-nav">
+                <button id="calPrev" aria-label="Previous month">
+                  &#8249;
+                </button>
+                <button id="calNext" aria-label="Next month">&#8250;</button>
+              </div>
+            </div>
+            <div class="cal-days-header">
+              <span>Su</span><span>Mo</span><span>Tu</span><span>We</span>
+              <span>Th</span><span>Fr</span><span>Sa</span>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="time-slots" id="timeSlots" style="display: none">
+              <span class="time-slots-label">Available times</span>
+              <div class="slots-grid" id="slotsGrid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="booking-form-wrap">
+          <h3>Your details</h3>
+          <p>
+            Once you select a date and time, fill in your details below and
+            we'll confirm your booking right away.
+          </p>
+
+          <div class="booking-selected-summary" id="bookingSummary">
+            📅
+            <strong id="summaryText">Select a date and time to continue</strong>
+          </div>
+
+          <div class="email-reminder-note">
+            <span class="remind-icon">📧</span>
+            <span
+              >You'll receive an email confirmation immediately after booking,
+              plus a reminder 24 hours before your session.</span
+            >
+          </div>
+
+          <div id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="firstName">First name</label>
+                <input type="text" id="firstName" placeholder="Nicole" />
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last name</label>
+                <input type="text" id="lastName" placeholder="Smith" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone number (optional)</label>
+              <input type="tel" id="phone" placeholder="+1 (555) 000-0000" />
+            </div>
+            <div class="form-group">
+              <label for="service">Service</label>
+              <select id="service">
+                <option value="">Select a service…</option>
+                <option>Free 20-min consultation</option>
+                <option>One-on-One Coaching (60 min)</option>
+                <option>Group Recovery Circle</option>
+                <option>Intensive Reset Program (intro call)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="notes"
+                >Anything you'd like Nicole to know? (optional)</label
+              >
+              <textarea
+                id="notes"
+                placeholder="Share a little about what you're going through or what you're hoping to work on…"
+              ></textarea>
+            </div>
+            <button class="btn-book" id="bookBtn" onclick="handleBooking()">
+              Confirm booking
+            </button>
+          </div>
+
+          <div class="success-msg" id="successMsg">
+            <div class="checkmark">🌿</div>
+            <h4>You're all set!</h4>
+            <p id="successDetail">
+              Check your inbox for a confirmation email. A reminder will be sent
+              24 hours before your session.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-text">Nicole Perry</span>
+          <p>
+            Trauma Recovery Coach helping survivors reclaim their lives with
+            compassion, clarity, and evidence-informed support.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#booking">Book a session</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li>
+              <a href="mailto:hello@nicoleperry.com">hello@nicoleperry.com</a>
+            </li>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 Nicole Perry Coaching. All rights reserved.</span>
+        <p class="footer-disclaimer">
+          Coaching is not therapy and does not replace licensed mental health
+          treatment. If you are in crisis, please contact a mental health
+          professional or crisis line.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        const months = [
+          "January",
+          "February",
+          "March",
+          "April",
+          "May",
+          "June",
+          "July",
+          "August",
+          "September",
+          "October",
+          "November",
+          "December",
+        ];
+        let today = new Date();
+        let currentYear = today.getFullYear();
+        let currentMonth = today.getMonth();
+        let selectedDate = null;
+        let selectedTime = null;
+
+        // Available slots — Mon/Wed/Fri/Sat only, skipping today-1 days
+        const availableDays = [1, 3, 5, 6]; // Mon, Wed, Fri, Sat
+        const timeSlotOptions = [
+          "9:00 AM",
+          "10:00 AM",
+          "11:00 AM",
+          "1:00 PM",
+          "2:30 PM",
+          "4:00 PM",
+        ];
+
+        function renderCalendar() {
+          const label = document.getElementById("calMonthLabel");
+          const grid = document.getElementById("calGrid");
+          label.textContent = months[currentMonth] + " " + currentYear;
+          grid.innerHTML = "";
+
+          const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+          const daysInMonth = new Date(
+            currentYear,
+            currentMonth + 1,
+            0,
+          ).getDate();
+          const todayDate = new Date();
+          todayDate.setHours(0, 0, 0, 0);
+
+          for (let i = 0; i < firstDay; i++) {
+            const blank = document.createElement("div");
+            blank.className = "cal-day empty";
+            grid.appendChild(blank);
+          }
+
+          for (let d = 1; d <= daysInMonth; d++) {
+            const cell = document.createElement("div");
+            const cellDate = new Date(currentYear, currentMonth, d);
+            const isPast = cellDate < todayDate;
+            const isToday = cellDate.getTime() === todayDate.getTime();
+            const isAvailable =
+              availableDays.includes(cellDate.getDay()) && !isPast;
+            const isSelected =
+              selectedDate && cellDate.getTime() === selectedDate.getTime();
+
+            let cls = "cal-day";
+            if (isPast) cls += " past";
+            else if (isSelected) cls += " selected";
+            else if (isToday) cls += " today";
+            if (isAvailable && !isSelected) cls += " available";
+            cell.className = cls;
+            cell.textContent = d;
+
+            if (isAvailable) {
+              cell.addEventListener("click", () => selectDate(cellDate, cell));
+            }
+            grid.appendChild(cell);
+          }
+        }
+
+        function selectDate(date, cell) {
+          // Clear old
+          document.querySelectorAll(".cal-day.selected").forEach((el) => {
+            el.classList.remove("selected");
+            el.classList.add("available");
+          });
+          selectedDate = date;
+          selectedTime = null;
+          cell.classList.remove("available");
+          cell.classList.add("selected");
+          renderTimeSlots();
+          updateSummary();
+        }
+
+        function renderTimeSlots() {
+          const wrap = document.getElementById("timeSlots");
+          const grid = document.getElementById("slotsGrid");
+          wrap.style.display = "block";
+          grid.innerHTML = "";
+          timeSlotOptions.forEach((t) => {
+            const btn = document.createElement("button");
+            btn.className = "slot-btn";
+            btn.textContent = t;
+            btn.addEventListener("click", () => selectTime(t, btn));
+            grid.appendChild(btn);
+          });
+        }
+
+        function selectTime(time, btn) {
+          document
+            .querySelectorAll(".slot-btn.selected")
+            .forEach((b) => b.classList.remove("selected"));
+          selectedTime = time;
+          btn.classList.add("selected");
+          updateSummary();
+        }
+
+        function updateSummary() {
+          const summary = document.getElementById("bookingSummary");
+          const text = document.getElementById("summaryText");
+          if (selectedDate) {
+            const d = selectedDate.toLocaleDateString("en-US", {
+              weekday: "long",
+              month: "long",
+              day: "numeric",
+            });
+            const t = selectedTime
+              ? " at " + selectedTime
+              : " — pick a time above";
+            text.textContent = d + t;
+            summary.classList.add("visible");
+          }
+        }
+
+        document.getElementById("calPrev").addEventListener("click", () => {
+          currentMonth--;
+          if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+          }
+          renderCalendar();
+        });
+        document.getElementById("calNext").addEventListener("click", () => {
+          currentMonth++;
+          if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+          }
+          renderCalendar();
+        });
+
+        renderCalendar();
+
+        window.handleBooking = function () {
+          const first = document.getElementById("firstName").value.trim();
+          const email = document.getElementById("email").value.trim();
+          const service = document.getElementById("service").value;
+
+          if (!selectedDate || !selectedTime) {
+            alert("Please select a date and time for your session.");
+            return;
+          }
+          if (!first || !email || !service) {
+            alert("Please fill in your name, email, and select a service.");
+            return;
+          }
+
+          const d = selectedDate.toLocaleDateString("en-US", {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
+          });
+          document.getElementById("bookingForm").style.display = "none";
+          const msg = document.getElementById("successMsg");
+          msg.style.display = "block";
+          document.getElementById("successDetail").textContent =
+            "Your session is confirmed for " +
+            d +
+            " at " +
+            selectedTime +
+            ". Check your inbox at " +
+            email +
+            " for a confirmation and a 24-hour reminder.";
+        };
+      })();
+    </script>
+  </body>
+</html>
